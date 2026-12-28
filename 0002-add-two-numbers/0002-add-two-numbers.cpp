@@ -11,34 +11,28 @@
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-
-        ListNode* dummy = new ListNode(0);
-        ListNode* temp = dummy;
-
+        ListNode dummy(0);          // dummy node, head ke special case se bachne ke liye
+        ListNode* cur = &dummy;     // cur = result list ka last node
         int carry = 0;
 
-        while (l1 != NULL || l2 != NULL || carry != 0) {
-
+        // Jab tak koi bhi list bachi hai ya carry bacha hai
+        while (l1 != nullptr || l2 != nullptr || carry != 0) {
             int sum = carry;
 
-            if (l1 != NULL) {
+            if (l1) {               // l1 mein node hai to uski digit add karo
                 sum += l1->val;
                 l1 = l1->next;
             }
-
-            if (l2 != NULL) {
+            if (l2) {               // l2 mein node hai to uski digit add karo
                 sum += l2->val;
                 l2 = l2->next;
             }
 
-            carry = sum / 10;
+            cur->next = new ListNode(sum % 10); // current digit (ones place)
+            cur = cur->next;
 
-            int digit = sum % 10;
-
-            temp->next = new ListNode(digit);
-            temp = temp->next;
+            carry = sum / 10;       // agle step ke liye carry (0 ya 1)
         }
-
-        return dummy->next;
+        return dummy.next;
     }
 };
